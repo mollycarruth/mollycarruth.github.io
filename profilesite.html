@@ -1,0 +1,358 @@
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alex Morgan | Data Scientist</title>
+<style>
+:root{--navy:#172f50;--muted:#617187;--line:#dce4ed;--light:#f4f7fa}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;color:var(--navy);background:white;font-family:Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #7299c0;outline-offset:5px}
+.wrap{width:min(1080px,calc(100% - 48px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:white;border-bottom:1px solid var(--line)}
+nav{min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-size:20px;font-weight:bold;letter-spacing:-.7px}
+.brand span{color:#7893ae}
+.links{display:flex;align-items:center;gap:30px}
+.links>a,summary{font-size:14px;padding:16px 0}
+.links>a:hover,summary:hover{color:#557a9f}
+details{position:relative}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"⌄";margin-left:8px}
+.dropdown{position:absolute;right:-50px;top:100%;width:290px;background:white;border:1px solid var(--line);padding:8px;border-radius:8px;box-shadow:0 12px 30px #172f5015}
+.dropdown a{display:block;padding:14px;border-radius:5px;font-size:14px}
+.dropdown a:hover{background:var(--light)}
+.dropdown small{display:block;color:var(--muted);font-size:12px;margin-top:6px}
+.hero{padding:85px 0 65px;display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:center}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.eyebrow::before{content:"";display:inline-block;width:7px;height:7px;background:#6b9385;border-radius:50%;margin-right:10px}
+h1{font-size:clamp(42px,5.5vw,66px);line-height:1.1;letter-spacing:-2.8px;font-weight:500;margin:26px 0}
+h1 span{color:#7c8fa5}
+p{font-size:15px;line-height:1.85;color:var(--muted)}
+.intro{max-width:470px}
+.actions{display:flex;align-items:center;gap:25px;flex-wrap:wrap;margin-top:30px}
+.button{display:inline-block;background:var(--navy);color:white;padding:16px 22px;border-radius:4px;font-size:13px}
+.button:hover{background:#2a5079}
+.textlink{font-size:13px}
+.textlink:hover{text-decoration:underline}
+.note{font-size:11px;margin-top:27px}
+.art{width:100%;max-width:400px;margin:auto}
+.toolkit{display:flex;gap:26px;flex-wrap:wrap;padding:26px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.toolkit strong{font-size:10px;letter-spacing:1.5px;font-weight:normal}
+.projects{background:var(--light);padding:60px 0;border-top:1px solid var(--line)}
+.kicker{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+h2{font-size:29px;font-weight:500;letter-spacing:-.8px;margin:0 0 28px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:white;border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.visual{height:145px;background:#e8eff6;padding:28px}
+.visual svg{width:100%;height:100%}
+.card-content{padding:24px}
+.category{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:var(--muted)}
+h3{font-size:19px;font-weight:500;line-height:1.4;margin:13px 0}
+.card p{font-size:13px}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}
+.tags span{font-size:10px;background:var(--light);color:var(--muted);padding:6px 8px;border-radius:3px}
+.case-link{font-size:12px;display:flex;justify-content:space-between;margin-top:25px}
+.about{padding:65px 0;display:grid;grid-template-columns:1fr 1.2fr;gap:65px}
+.about p{margin-top:0}
+footer{border-top:1px solid var(--line);padding:36px 0}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap}
+footer h2{font-size:23px;margin:0}
+footer p{font-size:12px}
+.socials{display:flex;gap:25px;font-size:13px}
+.socials a:hover{text-decoration:underline}
+.fineprint{font-size:11px;margin-top:30px}
+.case{max-width:780px;padding:60px 0 75px}
+.case h1{font-size:48px}
+.case h2{font-size:23px;margin:35px 0 10px}
+.case .kicker{margin-top:35px}
+[hidden]{display:none!important}
+@media(max-width:700px){
+.hero{grid-template-columns:1fr;padding-top:50px;gap:25px}
+.art{max-width:280px}
+.cards{grid-template-columns:1fr}
+.about{grid-template-columns:1fr;gap:10px}
+.links{gap:20px}
+.dropdown{right:-65px;width:min(290px,calc(100vw - 48px))}
+.toolkit{gap:19px}
+.toolkit strong{width:100%}
+.hero h1{font-size:49px}
+.case h1{font-size:38px}
+}
+@media(max-width:360px){
+.wrap{width:calc(100% - 32px)}
+.brand{font-size:17px}
+.links{gap:14px}
+.links>a,summary{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.card{transition:none}
+}
+</style>
+</head>
+<body>
+<header>
+<nav class="wrap" aria-label="Main navigation">
+<a class="brand" href="#home">alex morgan<span>.</span></a>
+<div class="links">
+<a href="#home">Home</a>
+<details id="project-menu">
+<summary>Projects</summary>
+<div class="dropdown">
+<a href="#project/churn">Customer churn prediction<small>Machine learning · Classification</small></a>
+<a href="#project/forecast">Retail demand forecasting<small>Time series · Predictive analytics</small></a>
+<a href="#project/sentiment">Customer sentiment analysis<small>NLP · Text analytics</small></a>
+</div>
+</details>
+<a href="#about">About</a>
+</div>
+</nav>
+</header>
+
+<main>
+<div id="homepage">
+<div class="wrap">
+<section class="hero" id="home">
+<div>
+<div class="eyebrow">Data scientist & problem solver</div>
+<h1>Turning data into<br><span>better decisions.</span></h1>
+<p class="intro">Hi, I’m Alex. I connect the dots between complex data and real-world impact. I build thoughtful models and clear stories that help people move forward.</p>
+<div class="actions">
+<a class="button" href="#projects">Explore my work ↗</a>
+<a class="textlink" href="#contact">Let’s connect ↗</a>
+</div>
+<p class="note">Curiosity-led. Evidence-driven. Human-centered.</p>
+</div>
+<svg class="art" viewBox="0 0 360 320" role="img" aria-label="A network connecting data points into meaningful patterns">
+<defs>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+<circle cx="2" cy="2" r="1" fill="#cedae6"/>
+</pattern>
+</defs>
+<rect width="360" height="320" fill="url(#dots)"/>
+<g fill="none" stroke="#d9e3ec">
+<circle cx="180" cy="160" r="120"/>
+<circle cx="180" cy="160" r="80"/>
+</g>
+<g fill="none" stroke="#9cb2c8">
+<path d="M45 240 95 170 140 210 200 110 260 150 310 65M45 240 105 280 140 210 215 260 260 150 320 220M95 170 95 85 200 110 235 40 310 65M95 85 140 210 260 150 320 220M45 240 200 110 215 260 310 65"/>
+</g>
+<g fill="#7898b7">
+<circle cx="45" cy="240" r="5"/>
+<circle cx="95" cy="170" r="7"/>
+<circle cx="140" cy="210" r="6"/>
+<circle cx="260" cy="150" r="7"/>
+<circle cx="105" cy="280" r="4"/>
+<circle cx="215" cy="260" r="5"/>
+<circle cx="95" cy="85" r="5"/>
+<circle cx="235" cy="40" r="4"/>
+<circle cx="320" cy="220" r="5"/>
+</g>
+<circle cx="200" cy="110" r="17" fill="#172f50"/>
+<circle cx="200" cy="110" r="28" fill="none" stroke="#172f50" opacity=".12"/>
+<circle cx="310" cy="65" r="7" fill="#172f50"/>
+</svg>
+</section>
+<div class="toolkit">
+<strong>MY TOOLKIT</strong>
+<span>Python</span><span>SQL</span><span>scikit-learn</span>
+<span>TensorFlow</span><span>Tableau</span><span>Git</span>
+</div>
+</div>
+
+<section class="projects" id="projects">
+<div class="wrap">
+<p class="kicker">From exploration to application</p>
+<h2>Selected projects.</h2>
+<div class="cards">
+<a class="card" href="#project/churn">
+<div class="visual">
+<svg viewBox="0 0 240 90" aria-hidden="true">
+<path d="M5 75 40 65 70 72 105 42 135 48 175 20 205 30 235 5V90H5Z" fill="#d2dfeb"/>
+<path d="M5 75 40 65 70 72 105 42 135 48 175 20 205 30 235 5" fill="none" stroke="#365f89" stroke-width="3"/>
+</svg>
+</div>
+<div class="card-content">
+<div class="category">Machine learning</div>
+<h3>Predicting customer churn</h3>
+<p>Identifying at-risk customers to make retention more proactive and personal.</p>
+<div class="tags"><span>Python</span><span>scikit-learn</span><span>SHAP</span></div>
+<div class="case-link">Explore case study <span>↗</span></div>
+</div>
+</a>
+<a class="card" href="#project/forecast">
+<div class="visual">
+<svg viewBox="0 0 240 90" aria-hidden="true">
+<g fill="#99b1c8">
+<rect x="10" y="55" width="20" height="35"/>
+<rect x="43" y="35" width="20" height="55"/>
+<rect x="76" y="45" width="20" height="45"/>
+<rect x="109" y="20" width="20" height="70"/>
+</g>
+<g fill="#365f89">
+<rect x="142" y="30" width="20" height="60"/>
+<rect x="175" y="10" width="20" height="80"/>
+<rect x="208" y="18" width="20" height="72"/>
+</g>
+</svg>
+</div>
+<div class="card-content">
+<div class="category">Predictive analytics</div>
+<h3>Forecasting retail demand</h3>
+<p>Making sense of seasonality to support smarter inventory and planning decisions.</p>
+<div class="tags"><span>Python</span><span>Time series</span><span>SQL</span></div>
+<div class="case-link">Explore case study <span>↗</span></div>
+</div>
+</a>
+<a class="card" href="#project/sentiment">
+<div class="visual">
+<svg viewBox="0 0 240 90" aria-hidden="true">
+<g fill="#c5d5e4">
+<rect x="5" y="5" width="150" height="21" rx="5"/>
+<rect x="70" y="35" width="165" height="21" rx="5"/>
+<rect x="5" y="65" width="175" height="21" rx="5"/>
+</g>
+<g stroke="#6a89a8" stroke-width="3" stroke-linecap="round">
+<path d="M18 15H110M83 45H185M18 75H135"/>
+</g>
+</svg>
+</div>
+<div class="card-content">
+<div class="category">Natural language processing</div>
+<h3>Listening to customer voices</h3>
+<p>Turning unstructured reviews into clear themes and actionable customer insights.</p>
+<div class="tags"><span>NLP</span><span>Transformers</span><span>Tableau</span></div>
+<div class="case-link">Explore case study <span>↗</span></div>
+</div>
+</a>
+</div>
+</div>
+</section>
+
+<section class="wrap about" id="about">
+<div>
+<p class="kicker">A little about me</p>
+<h2>Analytical by nature.<br>Curious by default.</h2>
+</div>
+<div>
+<p>I’m a data scientist who enjoys bringing clarity to complex problems. My work connects statistics, machine learning, and a simple question: “How can this be useful?”</p>
+<p>I care about reproducible analysis, interpretable models, and communicating results in a way everyone can understand.</p>
+<a class="textlink" href="#contact">Have an interesting problem? Let’s talk ↗</a>
+</div>
+</section>
+</div>
+
+<article class="wrap case" id="casepage" hidden>
+<a class="textlink" href="#projects">← All projects</a>
+<p class="kicker">Illustrative portfolio case study</p>
+<h1 id="case-title"></h1>
+<p id="case-intro"></p>
+<h2>The question</h2>
+<p id="case-question"></p>
+<h2>The approach</h2>
+<p id="case-approach"></p>
+<h2>Evaluation</h2>
+<p id="case-evaluation"></p>
+<p class="fineprint">Sample content. Replace with your actual project, validated results, and repository link before publishing.</p>
+<a class="button" href="#contact">Discuss this project ↗</a>
+</article>
+</main>
+
+<footer id="contact">
+<div class="wrap">
+<div class="footer-row">
+<div>
+<h2>Good work starts with a conversation.</h2>
+<p>Let’s explore what we can build with data.</p>
+</div>
+<!-- Replace these with your personal profile URLs. -->
+<div class="socials">
+<a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+<a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+</div>
+</div>
+<p class="fineprint">© Alex Morgan · Sample portfolio. Customize the name, biography, projects, and profile links.</p>
+</div>
+</footer>
+
+<script>
+const menu = document.getElementById("project-menu");
+menu.addEventListener("pointerenter", event => {
+  if (event.pointerType === "mouse") menu.open = true;
+});
+menu.addEventListener("pointerleave", () => {
+  if (!menu.contains(document.activeElement)) menu.open = false;
+});
+menu.addEventListener("focusout", event => {
+  if (!menu.contains(event.relatedTarget)) menu.open = false;
+});
+document.addEventListener("click", event => {
+  if (!menu.contains(event.target)) menu.open = false;
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menu.open) {
+    menu.open = false;
+    menu.querySelector("summary").focus();
+  }
+});
+
+const projects = {
+  churn: {
+    title: "Predicting customer churn",
+    intro: "An interpretable workflow for identifying customers who may leave.",
+    question: "How can a subscription business recognize customers at risk early enough to provide useful support?",
+    approach: "Build a reproducible pipeline using account activity and tenure. Compare a logistic regression baseline with gradient boosting, use time-based validation, and explain predictions with feature contributions.",
+    evaluation: "Measure precision and recall at the outreach team's actual capacity, check calibration across customer groups, and test outreach effectiveness with a randomized experiment. This sample claims no measured results."
+  },
+  forecast: {
+    title: "Forecasting retail demand",
+    intro: "A forecasting workflow that helps planners understand seasonality and uncertainty.",
+    question: "How much inventory should a retailer plan for as demand changes across products and seasons?",
+    approach: "Create a product-by-week dataset, distinguish missing data from zero sales, and account for stockouts. Compare seasonal baseline forecasts with statistical models using rolling-origin validation.",
+    evaluation: "Assess forecast bias and scaled absolute error. Evaluate promotional periods separately and simulate inventory decisions before operational use. This is an illustrative workflow."
+  },
+  sentiment: {
+    title: "Listening to customer voices",
+    intro: "Turning customer reviews into useful themes while preserving their context.",
+    question: "Which customer issues appear repeatedly, and how do those themes change over time?",
+    approach: "Remove personal information and duplicate reviews, create a human-annotated evaluation sample, and compare a simple text classifier with a pretrained language model. Keep low-confidence reviews available for human interpretation.",
+    evaluation: "Measure performance across sentiment classes and review sarcasm, mixed opinions, and language variation. Protect customer privacy and validate themes with human reviewers. No model results are claimed in this sample."
+  }
+};
+
+function route() {
+  const hash = location.hash || "#home";
+  const project = projects[hash.replace("#project/", "")];
+  document.getElementById("homepage").hidden = Boolean(project);
+  document.getElementById("casepage").hidden = !project;
+  menu.open = false;
+
+  if (project) {
+    for (const field of ["title", "intro", "question", "approach", "evaluation"]) {
+      document.getElementById("case-" + field).textContent = project[field];
+    }
+    document.title = project.title + " | Alex Morgan";
+    window.scrollTo(0, 0);
+  } else {
+    document.title = "Alex Morgan | Data Scientist";
+    requestAnimationFrame(() => {
+      const section = document.getElementById(hash.slice(1));
+      if (section) section.scrollIntoView();
+    });
+  }
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
+```
