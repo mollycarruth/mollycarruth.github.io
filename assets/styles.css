@@ -21,7 +21,7 @@
 /* LEFT COLUMN */
 .headshot-wrap {
   width: 100%;
-  max-width: 250px;
+  max-width: 325px;
   padding: 0;
 }
 
@@ -29,15 +29,15 @@
 .headshot-image {
   display: block;
   width: 100%;
-  max-width: 250px;
-  height: 450px;
+  max-width: 325px;
+  height: 400px;
   object-fit: cover;
   border-radius: 0;
 }
 
 /* PHOTO CAPTION */
 .headshot-note {
-  max-width: 250px;
+  max-width: 325px;
 }
 
 /* RIGHT COLUMN */
