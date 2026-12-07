@@ -29,6 +29,7 @@
 .headshot-image {
   display: block;
   max-width: 250px;
+  width: 100%;
   height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
